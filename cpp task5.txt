@@ -1,0 +1,380 @@
+PRN: 0036
+Name: Pratik Mohite
+Mail :pratikmohite2003@gmail.com
+
+Challenge 1: The Student Enrollment System
+
+#include<iostream>
+using namespace std;
+
+class Student{
+	private:
+		static int id_gen;
+		int id;
+		float score;
+		string name;
+	public:
+		Student(){
+			cout<<"\nEnter Student name:";
+			cin>>name;
+			cout<<"\nEnter Score of student:";
+			cin>>score;
+			id=++id_gen;
+		}
+		
+		void display(){
+			cout<<"\nStudent Details:\nStudent ID:"<<id<<"\nStudent name:"<<name<<"\nStudent score:"<<score<<endl;
+			
+		}
+};
+
+int Student::id_gen=0;
+
+int main(){
+	Student s1;
+	s1.display();
+}
+
+
+Challenge 2: The Library Management System
+
+#include<iostream>
+using namespace std;
+
+class Library {
+	private:
+		string name;
+	public:
+		Library(string n,string a,string i){
+			name=n;
+			cout<<"\nBook '"<<n<<"' by '"<<a<<"' with ISBN '"<<i<<"' created.";
+		}
+		Library(string n,string a){
+			name=n;
+			cout<<"\nBook '"<<n<<"' by '"<<a<<"' created.";
+		}
+		~Library(){
+			cout<<"\nBook '"<<name<<"' is being destroyed.";
+		}
+};
+
+int main(){
+	Library l1("The Hobbit","J.R.R. Tolkien");
+	Library l2("C++ Primer","Stanley B. Lippman","978-0-321-71411-4");
+}
+
+
+Challenge 3: The Online Store Inventory
+
+#include<iostream>
+using namespace std;
+
+class Product{
+	private:
+		static int id_gen;
+		int id,pno;
+		string name;
+		float price;
+	public:
+		void set_data(string n,float p){
+			name=n;
+			price=p;
+			pno=id_gen;
+			id=100+id_gen;
+			id_generator++;
+		}
+		void display_detail(){
+			cout<<"\nProduct "<<pno<<": "<<name<<" (ID:"<<id<<", Price: Rs"<<price<<")";
+		}
+};
+
+int Product::id_gen=1;
+
+int main(){
+	Product p[3];
+	int size=3;
+	p[0].set_data("Laptop",10000.00);
+	p[1].set_data("keyboard",999.99);
+	p[2].set_data("Mouse",200.00);
+	
+	for(int i=0;i<size;i++){
+		p[i].display_detail();
+	}
+}
+
+Challenge 4: The Mathematical Operations
+
+#include<iostream>
+using namespace std;
+
+class Calculator{
+	public:
+		int add(int a,int b){
+			return a+b;
+		}
+		double add(double a,double b){
+			return a+b;
+		}
+		double add(int a,int b,double c){
+			return a+b+c;
+		}
+};
+
+int main(){
+	Calculator c;
+	cout<<"\nSum of 5 and 10 is:"<<c.add(5,10);
+	cout<<"\nSum of 5.5 and 10.4 is:"<<c.add(5.5,10.4);
+	cout<<"\nSum of 5,5 and 10.5 is:"<<c.add(5,5,10.5);
+}
+
+Challenge 5: The Vector Operations
+
+#include<iostream>
+using namespace std;
+
+class Vector{
+	private:
+		int x,y;
+	public:
+		Vector(){
+			x=0;
+			y=0;
+		}
+		Vector(int a,int b){
+			x=a;
+			y=b;
+		}
+		void display_vector(){
+			cout<<"("<<x<<","<<y<<")";
+		}
+		friend Vector operator+(Vector v1,Vector v2);
+};
+Vector operator+(Vector v1,Vector v2){
+	Vector temp;
+	temp.x=v1.x+v2.x;
+	temp.y=v1.y+v2.y;
+	return temp;
+	
+}
+int main(){
+	Vector a(7,2),b(8,6),c;
+	cout<<"\nvector A:";
+	a.display_vector();
+	cout<<"\nvector B:";
+	b.display_vector();
+	c=a+b;
+	cout<<"\nvector B:";
+	c.display_vector();
+}
+
+Challenge 6: The Employee Hierarchy
+
+#include<iostream>
+using namespace std;
+
+class Employee{
+	protected:
+		string name,id;
+	public:
+		Employee(string n,string i){
+			name=n;
+			id=i;
+		}
+		void display_info(){
+			cout<<"\nEmployee name:"<<name<<"\nID :"<<id<<endl;
+		}
+};
+
+class Manager:public Employee{
+	private:
+		int team_size;
+	public:
+		Manager(string name,string i,int ts):Employee(name,i){
+			team_size=ts;
+		}
+		void display_info(){
+			cout<<"\nManager name:"<<name<<"\nID :"<<id<<"\nTeam Size:"<<team_size<<endl;
+		}
+		
+		
+};
+
+int main(){
+	string n,i;
+	int ts;
+	cout<<"Employee Name:";
+	cin>>n;
+	cout<<"ID:";
+	cin>>i;
+	cout<<"Enter team_size:";
+	cin>>ts;
+	Manager m(n,i,ts);
+	m.display_info();
+}
+
+Challenge 7: The University System
+
+#include<iostream>
+using namespace std;
+
+class Person{
+	protected:
+		string name;
+		int age;
+	public:
+		Person(string n,int a){
+			name=n;
+			age=a;
+		}
+		void display_info(){
+			cout<<"\nName:"<<name<<"\nAge:"<<age;
+		}		
+};
+
+class Student:public Person{
+	protected:
+		int student_id;
+	public:
+		Student(string n,int a,int i):Person(n,a){
+			student_id=i;
+		}
+		void display_info(){
+			Person::display_info();
+			cout<<"\nStudent ID:"<<student_id;
+		}
+};
+
+class Graduate_student:public Student{
+	private:
+		string thesis_title;
+	public:
+		Graduate_student(string n,int a,int i,string t):Student(n,a,i){
+			thesis_title=t;
+		}
+		void display_info(){
+			Student::display_info();
+			cout<<"\nThesis Title:"<<thesis_title;
+		}
+};
+
+int main(){
+	
+	string n,t;
+	int a,i;
+	cout<<"\nName:";
+	getline(cin,n);
+	cout<<"\nAge:";
+	cin>>a;
+	cout<<"\nStudent ID:";
+	cin>>i;
+	cout<<"\nThesis Title:";
+	cin.ignore();
+	getline(cin,t);
+	Graduate_student g1(n,a,i,t);
+	g1.display_info();
+}
+
+
+Challenge 8: The Billing System for Subscriptions
+
+#include<iostream>
+using namespace std;
+
+class Subscription{
+	public:
+		virtual int calculate_bill() =0;
+			
+		
+};
+
+class BasicSubscription:public Subscription {
+	private:
+		int rate=10;
+	public:
+		int calculate_bill() override{
+			return rate;
+		}
+};
+
+class PremiumSubscription:public Subscription{
+	private:
+		int rate=25;
+	public:
+		int calculate_bill() override{
+			return rate;
+		}
+		
+};
+
+int main(){
+	Subscription *s[2];
+	s[0]=new BasicSubscription();
+	s[1]=new PremiumSubscription();
+	for (int i=0;i<2;i++){
+		cout<<"\nMonthly bill for subscription "<<i+1<<":Rs "<<s[i]->calculate_bill();
+	}
+	delete s[0];
+    delete s[1];
+}
+
+Challenge 9: The Account and Audit System
+
+#include<iostream>
+using namespace std;
+
+class BankAccount {
+	private:
+		double balance;
+	public:
+		BankAccount(){
+			balance=0;
+			cout<<"\nInitial Balance"<<balance;
+		}
+		void deposit(int amt){
+			balance+=amt;
+			cout<<"\nDepositing "<<amt<<"...\nCurrent Balance:"<< amt;
+		}
+		friend void perform_audit(BankAccount b1);
+		
+};
+void perform_audit(BankAccount b1){
+	cout<<"\nAudit performed. Audited Balance: "<<b1.balance;
+}
+
+int main(){
+	BankAccount b;
+	b.deposit(500);
+	perform_audit(b);
+}
+
+Challenge 10: The Document Management System
+
+#include<iostream>
+using namespace std;
+
+class Document{
+	public:
+		virtual void print()=0;
+};
+
+class PDFDocument:public Document{
+	public:
+		void print(){
+			cout<<"\nPrinting PDF Document...";
+		}
+};
+
+class WordDocument:public Document{
+	public:
+		void print(){
+			cout<<"\nPrinting Word Document...";
+		}
+};
+int main(){
+	
+	Document *d1=new PDFDocument;
+	Document *d2=new WordDocument;
+	
+	d1->print();
+	d2->print();
+}

@@ -1,0 +1,212 @@
+PRN no-36
+NAME: Pratik Mohite
+MAIL: pratikmohite2003@gmail.com
+
+
+//1. Dog's Age Calculaor
+
+
+#include<iostream>
+using namespace std;
+
+int main(){
+	float age=0.00f,twoage=10.5f,newage=0.00f;
+
+	cout<<"Enter your dog's age in human years: ";
+	cin>>age;
+	
+	if(age<=2){
+		newage=twoage*2;
+		cout<<"Your dog's age in dog years is: "<<newage;
+	}
+	else 
+		newage=newage+((twoage-2)*4);
+		cout<<"Your dog's age in dog years is :"<<newage;
+	
+}
+
+
+2. Season Detector
+
+#include<iostream>
+using namespace std;
+
+int main(){
+	int month,date;
+	
+	cout<<"Enter the month (1-12): ";
+	cin>>month;
+	
+	cout<<"Enter the date (1-31): ";
+	cin>>date;
+	
+	if(month==12 && date>=21 || month==3 && date<=19 || month==1 || month==2){
+		cout<<"The season is Winter.";
+	}
+	else if(month==3 && date>=20 || month==6 && date<=20 || month==5 || month==4){
+		cout<<"The season is Spring.";
+	}
+	else if(month==6 && date>=21 || month==9 && date<=21 || month==7 || month==8){
+		cout<<"The season is Summer.";
+	}
+	else{
+		cout<<"The season is Autum.";
+	}
+}
+
+3. Astrological Sign Finder
+
+#include<iostream>
+using namespace std;
+
+int main(){
+	int dob,month;
+	
+	cout<<"Enter the day of birth: ";
+	cin>>dob;
+	
+	cout<<"Enter the month of birth (e.g., january, may, etc.): ";
+	cin>>month;
+	
+		if(month==3 && dob>=21 || month==4 && dob<=19){
+		cout<<"Your Astrological sign is: Aries";
+	}
+	else if(month==4 && dob>=20 || month==5 && dob<=20){
+		cout<<"Your Astrological sign is: Taurus";
+	}
+	else if(month==5 && dob>=20 || month==6 && dob<=20){
+		cout<<"Your Astrological sign is: Gemini";
+	}
+	else if(month==6 && dob>=20 || month==7 && dob<=22){
+		cout<<"Your Astrological sign is: Cancer";
+	}
+	else if(month==7 && dob>=23 || month==8 && dob<=22){
+		cout<<"Your Astrological sign is: Leo";
+	}
+	else if(month==8 && dob>=23 || month==9 && dob<=22){
+		cout<<"Your Astrological sign is: Virgo";
+	}
+	else if(month==9 && dob>=23 || month==10 && dob<=22){
+		cout<<"Your Astrological sign is: Libra";
+	}
+	else if(month==10 && dob>=23 || month==11 && dob<=21){
+		cout<<"Your Astrological sign is: Scorpio";
+	}
+	else if(month==11 && dob>=22 || month==12 && dob<=21){
+		cout<<"Your Astrological sign is: Sagittarius";
+	}
+	else if(month==12 && dob>=22 || month==1 && dob<=19){
+		cout<<"Your Astrological sign is: Capricorn";
+	}
+	else if(month==1 && dob>=20 || month==2 && dob<=18){
+		cout<<"Your Astrological sign is: Aquarius";
+	}
+	else
+		cout<<"Your Astrological sign is: Pisces";
+	
+}
+
+4. Divisible by 7, Multiple of 5
+
+
+#include<iostream>
+using namespace std;
+
+int main(){
+	for(int i=1500;i<=2700;i++){
+		if(i%7==0 && i%5==0 ){
+			cout<<i<<",";
+		}
+		
+	}
+}
+
+
+5. Count Even and Odd Numbers
+
+#include<iostream>
+using namespace std;
+
+int main(){
+	int num;
+	int even=0;
+	int odd=0;
+	cout<<"\nEnter series of number :";
+	
+	while(true){
+	cin>>num;
+	
+	if(num<=0){
+		break;
+	}
+	else if(num%2==0){
+		even++;
+	}
+	else{
+		odd++;
+	}
+}
+	
+	cout<<"Even:"<<even;
+	cout<<"\nOdd:"<<odd;
+}
+
+
+6. Skip Numbers with 'continue'
+
+#include<iostream>
+using namespace std;
+
+int main(){
+	for(int i=0;i<=6;i++){
+		if(i==3 || i==6)
+		
+			continue;
+			cout<<i;
+	}
+}
+
+
+
+7. FizzBuzz Challenge
+
+#include<iostream>
+using namespace std;
+
+int main(){
+	for(int i=1;i<=50;i++){
+		if(i%3==0){
+			cout<<"\nFizz";
+		}
+		else if(i%5==0){
+			cout<<"\nBuzz";
+		}
+		else if(i%3==0 && i%5==0){
+			cout<<"\nFizzBuzz";
+		}
+		else
+		cout<<"\n"<<i;
+	}
+}
+
+
+8. Even-Digit Numbers
+
+
+#include<iostream>
+using namespace std;
+int main(){
+	for (int i=100;i<=400;i++){
+		int num=i,digit=0;
+		bool flag=true;
+		for (int j=0;j<3;j++){
+			digit=num%10;
+			num=num/10;
+			if(digit%2!=0)
+				flag=false;
+		}
+		if (flag==true){
+			cout<<i<<"  ";
+		}
+	}
+}

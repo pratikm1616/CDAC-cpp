@@ -1,0 +1,340 @@
+PRN  :  0036
+NAME : PRATIK MOHITE
+MAIL : pratikmohite2003@gmail.com
+
+
+Exercise 1: Rotate Array Elements
+
+
+
+#include<iostream>
+using namespace std;
+
+int main(){
+	int a[20],index,size;
+	
+	cout<<"Enter no of elements :";
+	cin>>size;
+	
+	
+	for(index=0;index<size;index++){
+		cin>>a[index];
+	}
+	cout<<"Elements in array are :";
+	int temp=a[0];
+	for(index=0;index<size;index++){
+		a[index]=a[index+1];
+	}
+	a[size-1]=temp;
+	for(index=0;index<size;index++){
+		cout<<a[index]<<" ";
+	}
+	
+}
+
+
+
+Exercise 2: Merge Two Arrays
+
+
+#include<iostream>
+using namespace std;
+
+int main(){
+
+	int size;
+		cout<<"Enter size of elements :";
+	cin>>size;
+	int a1[size];
+	int a2[size];
+	int a3[size*2];
+	
+	cout<<"Enter elements of array 1 :";
+	
+	for(int i=0;i<size;i++){
+		cin>>a1[i];
+	}
+	cout<<"Enter elements of array 2 :";
+	for(int j=0;j<size;j++){
+		cin>>a2[j];
+	}
+	
+
+	
+	for(int m=0;m<size;m++){
+		a3[m]=a1[m];
+	}
+		for(int m=0;m<size;m++){
+		a3[size+m]=a2[m];
+	}
+		cout<<"Merging a1 and a2 =";
+	for(int mer=0;mer<size*2;mer++){
+		cout<<a3[mer]<<" ";
+	}
+	
+
+}
+
+
+
+
+
+Exercise 3: Reverse an Array
+
+#include <iostream>
+using namespace std;
+
+int main(){
+	int a[20],size,index,i;
+	
+	cout<<"Enter size of array: ";
+	cin>>size;
+	for(index=0;index<size;index++){
+		cin>>a[index];
+	}
+	for(index=0;index<size;index++)
+	cout<<"\nEntered elements are : "<<a[index];
+	cout<<" \nReversed array :";
+	for(i=size-1;i>=0;i--){
+		
+	cout<<a[i]<<" ";
+	}
+	
+}
+
+
+
+
+Exercise 4: Find Second Largest Element
+
+#include<iostream>
+using namespace std;
+
+int main(){
+	int a[]={10,5,8,3,15},size=5;
+	
+for(int i=size-1;i>0;i--)//passes
+{ 
+  for(int j=0;j<i;j++)//sort
+	{
+		if(a[j]>a[j+1])//comapre
+			{
+				int temp=a[j];
+				a[j]=a[j+1];
+				a[j+1]=temp;
+			}
+		}
+	}
+	for(int i=0;i<size;i++){
+		cout<<a[i]<<" ";
+	}
+	cout<<"\nSecond largest number :"<<a[size-2];
+}
+
+Exercise 5: Count Occurrences
+
+
+#include<iostream>
+using namespace std;
+
+int main(){
+	int a[20],i,size,search;
+	int count=0;
+	cout<<"Enter size of elements :";
+	cin>>size;
+	
+	for(i=0;i<size;i++){
+		cin>>a[i];
+	}
+	
+	cout<<"enter no to search : ";
+	cin>>search;
+	for(int j=0;j<size;j++){
+		if(search==a[j]){
+			count++;
+		}
+		
+		
+	}
+	cout<<"The number "<<search<<" appears "<<count<<" times";
+}
+
+
+
+
+Strings
+
+
+Exercise 1: Find the Most Frequent Character
+
+
+#include <iostream>
+
+using namespace std;
+int main()
+{
+     string lin;
+     cout<<"Enter data:";
+     getline(cin,lin);
+     int array[26]={0};
+     for(int i=0;lin[i]!='\0';i++){
+         char c=lin[i];
+         if(c>='A'&&c<='Z'){
+             c=c+32;
+         }
+         if(c>='a'&&c<='z'){
+             array[c-'a']++;
+         }
+     }
+     int max_cnt=0;
+     char most_Freq_Char = ' ';
+     for(int i=0;i<26;i++){
+         if(array[i]>max_cnt){
+             max_cnt=array[i];
+             most_Freq_Char = 'a' + i;
+         }
+     }
+     if (most_Freq_Char != ' ')
+        cout << "The most frequent character is '" << most_Freq_Char << "'." << endl;
+    return 0;
+}
+
+Exercise 2: Check for Anagrams
+
+#include <iostream>
+using namespace std;
+
+int main(){
+	string sen1,sen2;
+	
+	cout<<"Enter string 1 : ";
+	getline(cin,sen1);
+	int count1=0;
+	cout<<"Enter string 2 : ";
+	getline(cin,sen2);
+	int count2=0;
+	for(int i=0;sen1[i]!='\0';i++){
+		count1++;
+	}
+	
+	for(int i=0;sen2[i]!='\0';i++){
+		count2++;
+	}
+	if(count1!=count2){
+		cout<<"Given strings are not anagram";
+	}
+	for (int i = 0; i < count1 - 1; i++) {
+        for (int j = i + 1; j < count1; j++) {
+            if (sen1[i] > sen1[j]) {
+                char temp = sen1[i];
+                sen1[i] = sen1[j];
+                sen1[j] = temp;
+            }
+        }
+    }
+    
+    for(int i=0;i<count2 -1;i++){
+    	for(int j=i+1;j<count1;j++){
+    		if(sen2[i]>sen2[j]){
+    			char temp=sen2[i];
+    			 sen2[i] = sen2[j];
+                sen2[j] = temp;
+			}
+    		
+		}
+	}
+	 bool flag=true;
+    for(int i=0;i<count1;i++){
+        if(sen1[i]==sen2[i]){
+            continue;
+        }
+        else{
+            flag=false;
+		break;
+        }
+    }
+    if(flag){
+        cout<<"string is anagrams";
+    }
+    else{
+        cout<<"string is not anagrams";
+    }
+    
+    return 0;
+}
+
+
+
+
+
+
+
+Exercise 3: Count Words in a String
+
+
+#include<iostream>
+using namespace std;
+
+int main(){
+	string line,ch;
+	int count=0;
+	
+	cout<<"Enter sent :";
+	getline(cin,line);
+	
+	for(int i=0;line[i]!='\0';i++){
+		if(line[i]==' '){
+			count++;
+		}
+	}
+	cout<<count+1;
+}
+
+
+
+
+Exercise 4: Toggle Case of Characters
+
+#include<iostream>
+using namespace std;
+
+int main(){
+	string line;
+	cout<<"Enter String to toggle :";
+	getline(cin,line);
+	
+	for(int i=0;line[i]!='\0';i++){
+		if(line[i]>='A' && line[i]<='Z'){
+			line[i]=line[i]+32;
+		}
+		else if(line[i]>='a' && line[i]<='z'){
+			line[i]=line[i]-32;
+		}
+	}
+	cout<<line;
+	
+}
+
+Exercise 5: Remove a Specific Character
+
+
+#include<iostream>
+using namespace std;
+
+int main(){
+	string str;
+	char remove;
+	cout<<"Enter string :";
+	cin>>str;
+	cout<<"Enter character to remove :";
+	cin>>remove;
+	
+	for(int i=0;str[i]!='\0';i++){
+		if(str[i]==remove){
+		for (int j=i;j<=str.length();j++){
+				str[j]=str[j+1];
+			}
+		}
+	}
+	cout<<str;
+}

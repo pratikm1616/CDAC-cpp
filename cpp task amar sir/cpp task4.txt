@@ -1,0 +1,197 @@
+PRN: 0036
+NAME: PRATIK MOHITE
+MAIL:pratikmohite2003@gmail.com
+
+
+1.Library Management System
+
+
+#include<iostream>
+using namespace std;
+class Book{
+	
+	private :
+		string btitle,bauthor;
+		static int bid;
+		int bookid;
+	public :	
+		void addBook(string name,string author){
+			bookid=++bid;
+			btitle=name;
+			bauthor=author;
+			
+			cout<<"Your book is successfully added......Your book id is :"<<bid;
+		}
+		
+		void display(){
+			cout<<"\nBook ID: "<<bookid<<","<<"Title :"<<btitle<<","<<"Author :"<<bauthor;
+		}
+		
+		searchBook(int id){
+			bid=id;
+		
+		}
+		
+	int	get_book_id(){
+			return bookid;
+		}
+	
+};
+int Book::bid=100;
+int main(){
+	string aname,title;
+	int books=0;
+	Book b[100];
+	int ch,id,n;
+	do{
+	
+	cout<<"\n*********************************************************";
+	cout<<"\n1)Add Book";
+	cout<<"\n2)Display All Books";
+	cout<<"\n3)Search for a Book";
+	cout<<"\n4)Exit";
+	cout<<"\n*********************************************************";
+	cout<<"\nSelect Option"<<endl;
+	cin>>ch;
+	
+	switch(ch){
+		case 1:
+			cin.ignore();
+			
+			cout<<"\nEnter book title :";
+			getline(cin,title);
+			
+			cout<<"\nEnter Author :";
+			getline(cin,aname);
+			b[books].addBook(title,aname);
+			books++;
+		
+			break;
+			
+		case 2:
+			for(int i=0;i<books;i++){
+				b[i].display();
+				
+			}
+			break;
+		
+		case 3:
+			cout<<"Enter Book id to search :";
+			cin>>id;
+			for(int i=0;i<books;i++){
+				if(id==b[i].get_book_id()){
+					b[i].display();
+				}
+				
+			}
+			break;
+		default :
+			cout<<"Enter Valid option :";
+			
+			
+	}
+}while(ch!=4);
+cout<<"Exiting";
+}
+
+
+2. Adding Time Using a Friend Function
+
+
+#include<iostream>
+using namespace std;
+class Time{
+	private :
+		int hr;
+		int min;
+	public :
+	Time(int h=0,int m=0){
+		hr=h;
+		min=m;
+		
+	}
+	void display(){
+		cout<<hr<<"hours"<<min<<"minutes";
+	}
+	friend Time add_time(Time &time1,Time &time2);
+	
+};
+Time add_time(Time &time1,Time &time2){
+	int totalmin=time1.min+time2.min;
+	int total_hours=time1.hr+time2.hr+totalmin/60;
+	totalmin=totalmin%60;
+	return Time(total_hours,totalmin);
+}
+
+
+int main(){
+	int h1,m1,h2,m2;
+	cout<<"Enter first time(hr & min)";
+	cin>>h1>>m1;
+	cout<<"Enter second time(hr & min)";
+	cin>>h2>>m2;
+	
+	
+	Time t1(3,45);
+	Time t2(2,30);
+	Time result=add_time(t1,t2);
+	cout<<"\nTime 1: ";
+    t1.display();
+    cout<<"\nTime 2: ";
+    t2.display();
+    cout<<"\nTotal Time: ";
+    result.display();
+    cout<<endl;
+    return 0;
+	
+}
+
+
+3. Constructor Overloading and Destructor
+
+#include<iostream>
+using namespace std;
+class Box{
+	private :
+	float length,breadth,height;	
+public :	
+	Box(){
+		length=0;
+		breadth=0;
+		height=0;
+		
+	}	
+	Box(float l,float b,float h){
+		length=l;
+		breadth=b;
+		height=h;
+	}
+	Box(float l){
+		length=l;
+		breadth=l;
+		height=l;
+	}
+	int display(){
+		cout<<"\nlength :"<<length <<","<<"breadth :"<<breadth<<","<<"height :"<<height;
+		
+}
+	void volume(){
+		cout<<"\nVolume ="<<length*breadth*height;
+	}
+	~Box(){
+		cout<<"\nBox object is being destroyed.";	
+	}
+
+};
+
+int main(){
+	Box b;
+	b.display();
+	b.volume();
+	Box b2(10,5,2);
+	b2.display();
+	b2.volume();
+	Box b3(5);
+	b3.display();
+	b3.volume();
+}

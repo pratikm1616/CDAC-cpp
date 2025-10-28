@@ -1,0 +1,222 @@
+PRN:0036
+NAME : PRATIK MOHITE
+MAIL :pratikmohite2003@gmail.com
+
+
+
+MISSING NUMBER
+
+
+
+#include<iostream>
+using namespace std;
+
+missingValue(int a[],int size){
+	int miss;
+	bool flag=true;
+	for(int i=0;i<size;i++){
+		bool flag=false;
+		for(int j=0;j<size;j++){
+			if(i==a[j]){
+				flag=true;
+			}
+			
+		}
+		if(flag==false){
+			miss=i;
+			break;
+		}
+	}
+	cout<<miss;
+	
+}
+int main(){
+	int a[]={0,1,3,4,5,6,7};
+	int size=6;
+	missingValue(a,6);
+}
+
+
+
+2.Remove Duplicate from sorted array
+
+
+#include<iostream>
+using namespace std;
+
+repeat(int a[],int size){
+	int count=0;
+	for(int i=0;i<size;i++){
+		if(a[i]==a[i+1]){
+			count++;
+			continue;
+			
+		}
+		else
+		cout<<a[i];
+		
+	}
+	cout<<"\nsize "<<count;
+}
+int main(){
+	int a[]={0, 0, 1, 1, 1, 2, 2, 3, 3, 4,5,6,6};
+	int size=13;
+	repeat(a,13);
+}
+
+
+3. Maximum subarray sum
+
+#include<iostream>
+using namespace std;
+
+int maxsubarray(int a[],int size){
+    int sum=0,msum=-1000;
+    for(int i=0;i<size-1;i++){
+		for (int j=i;j<size;j++){
+			sum=0;
+			for (int k=i;k<=j;k++){
+				sum=sum+a[k];
+			}
+			if(msum<sum){
+				msum=sum;
+			}
+		}
+	}
+    return msum;
+}
+
+int main(){
+	int a[]={-2,1,-3,4,-1,2,1,-5,4},size=9;
+	
+	cout<<maxsubarray(a,size);
+}
+
+
+4.Valid Parenthisis
+
+
+#include<iostream>
+using namespace std;
+
+repeat(int a[],int size){
+	int count=0;
+	for(int i=0;i<size;i++){
+		if(a[i]==a[i+1]){
+			count++;
+			continue;
+			
+		}
+		else
+		cout<<a[i];
+		
+	}
+	cout<<"\nsize "<<count;
+}
+int main(){
+	int a[]={0, 0, 1, 1, 1, 2, 2, 3, 3, 4,5,6,6};
+	int size=13;
+	repeat(a,13);
+}
+
+5.Merge 2 arrays
+
+
+#include<iostream>
+using namespace std;
+
+void merge(int num1[],int num1s,int num2[],int num2s,int final[]){
+    int i=0, j=0,k=0;
+	while(i<num1s && j<num2s){
+		if (num1[i]<=num2[j]){
+			final[k]=num1[i];
+			i++;
+			k++;
+		}
+		else{
+			final[k]=num2[j];
+			j++;
+			k++;
+		}
+	}
+	while(i<num1s){
+		final[k]=num1[i];
+			i++;
+			k++;
+	}
+	while(j<num2s){
+		final[k]=num2[j];
+			j++;
+			k++;
+	}
+}
+
+int main(){
+	int num1[]={1,2,3},num1s=3;
+	int num2[]={2,5,6},num2s=3;
+	int final[num1s+num2s];
+	merge( num1, num1s, num2, num2s,final);
+	for (int k = 0; k < num1s+num2s; k++)
+        cout << final[k] << " ";
+		
+}
+
+8.Climbing Stairs
+
+#include<iostream>
+using namespace std;
+
+int main(){
+	int n;
+	cout<<"enter no of stairs";
+	cin>>n;
+	cout<<"no of variations of steps in 1 or 2 is :";
+	cout<<(n/2)+1;
+}
+
+
+9. All Permutations of a String
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+
+
+void permute(string &s,int start) {
+    if(start==s.size()-1) {
+        cout<<s<<endl;
+        return;
+    }
+    
+    for(int i=start;i<s.size();i++) {
+        swap(s[start],s[i]);
+        permute(s,start+1);
+        swap(s[start],s[i]);
+    }
+}
+
+int main(){
+    string  s="ABCD";
+    permute(s,0);
+}
+
+
+
+10.Reverse a string
+
+#include<iostream>
+using namespace std;
+	string revers(string a){
+		char temp;
+	for(int i=0,j=a.length()-1;j>i;j--,i++){
+		temp=a[i];
+		a[i]=a[j];
+		a[j]=temp;
+	}
+	cout<<a;
+	}
+int main(){
+	string a="hello world";
+	revers(a);
+}
